@@ -5,6 +5,16 @@ School project: a Swing calculator. Intermediate iterations
 removed during modernization; `final_assignment` is the maintained version.
 `assignment5` (VAT helper) and `assignment6` (invoice console demo) remain.
 
+## What the assignment was
+
+Domein A Level 4 Java coursework: `assignment4` (invoice MVC),
+`assignment5` (VAT/Btw helper), `assignment6` (invoice rows), counter
+experiments published as `version1_manager` and
+`version3_subscriptionOnChange` (property-change subscription), and
+`final_assignment` — the calculator that superseded the earlier
+versions, with model tests. Functional/technical design documents for
+the final assignment are the `.docx` files in `src\`.
+
 ## Stack after modernization
 
 - Temurin JDK 25 (see `..\SDK\temurin-jdk-25.0.5.1+2`)

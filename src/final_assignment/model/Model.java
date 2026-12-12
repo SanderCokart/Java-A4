@@ -49,7 +49,7 @@ public class Model {//calculator
                 if (number1 != 0 || number2 != 0) {//if one of the 2 numbers is 0;
                     return String.valueOf(number1 / number2);//return result
                 } else {//if there is a 0 present then
-                    return String.valueOf(0);//return 0
+                    return "∞";//return 0
                         }
         }
         return String.valueOf(0);//terminator

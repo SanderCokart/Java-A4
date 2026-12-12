@@ -1,6 +1,7 @@
 package final_assignment.view;
 
 import javax.swing.*;
+import com.formdev.flatlaf.FlatDarkLaf;
 import java.awt.*;
 import java.awt.event.*;
 
@@ -39,6 +40,11 @@ public class View{
     //COMPONENTS END
 
     public View(){
+        try {
+            UIManager.setLookAndFeel(new FlatDarkLaf());
+        } catch (UnsupportedLookAndFeelException ignored) {
+        }
+        $$$setupUI$$$();
         createFrame("final_assignment");
         filterTextField();
         initNumberKeypadArray();
@@ -50,16 +56,7 @@ public class View{
     }//constructor
 
     private void setupDarkModeCheckBoxActionListener() {
-        darkModeCheckBox.addMouseListener(new MouseListener() {
-            @Override
-            public void mouseClicked(MouseEvent e) {
-
-            }
-
-            @Override
-            public void mousePressed(MouseEvent e) {
-
-            }
+        darkModeCheckBox.addMouseListener(new MouseAdapter() {
 
             @Override
             public void mouseReleased(MouseEvent e) {
@@ -115,16 +112,6 @@ public class View{
                     }
                 }
             }
-
-            @Override
-            public void mouseEntered(MouseEvent e) {
-
-            }
-
-            @Override
-            public void mouseExited(MouseEvent e) {
-
-            }
         });
     }//sets colors for hovering over buttons dependent on dark mode
 
@@ -156,132 +143,40 @@ public class View{
     }//sets up default colors of items otherwise unreachable
 
     private void colorizeOtherButtons() {
-        for (int i = 0; i < otherButtonsArray.length; i++) {
-            otherButtonsArray[i].setBorder(null);
-            int loopTracker = i;
-            otherButtonsArray[i].addMouseListener(new MouseListener() {
-                @Override
-                public void mouseClicked(MouseEvent e) {
-
-                }
-
-                @Override
-                public void mousePressed(MouseEvent e) {
-
-                }
-
-                @Override
-                public void mouseReleased(MouseEvent e) {
-
-                }
-
-                @Override
-                public void mouseEntered(MouseEvent e) {
-                    if (darkMode) {
-                        otherButtonsArray[loopTracker].setBackground(new Color(31,31,31));
-                    } else {
-                        otherButtonsArray[loopTracker].setBackground(Color.gray);
-                    }
-                }
-
-                @Override
-                public void mouseExited(MouseEvent e) {
-                    if (darkMode) {
-                        otherButtonsArray[loopTracker].setBackground(new Color(19,19,19));
-                    } else {
-                        otherButtonsArray[loopTracker].setBackground(Color.lightGray);
-                    }
-                }
-            });
+        for (JButton button : otherButtonsArray) {
+            addHoverEffect(button, new Color(31, 31, 31), Color.gray, new Color(19, 19, 19), Color.lightGray);
         }
-    }//determines the colors of the other buttons it is dependent on dark mode
+    }
 
     private void colorizeOperatorButtons() {
-        for (int i = 0; i < keyOperatorpadArray.length; i++) {
-            keyOperatorpadArray[i].setBorder(null);
-            int loopTracker = i;
-            keyOperatorpadArray[i].addMouseListener(new MouseListener() {
-                @Override
-                public void mouseClicked(MouseEvent e) {
-
-                }
-
-                @Override
-                public void mousePressed(MouseEvent e) {
-
-                }
-
-                @Override
-                public void mouseReleased(MouseEvent e) {
-
-                }
-
-                @Override
-                public void mouseEntered(MouseEvent e) {
-                    keyOperatorpadArray[loopTracker].setBackground(new Color(221,0,0));
-                }
-
-                @Override
-                public void mouseExited(MouseEvent e) {
-                    if (darkMode) {
-                        getKeyOperatorpadArray()[loopTracker].setBackground(new Color(19, 19, 19));
-                    } else {
-                        getKeyOperatorpadArray()[loopTracker].setBackground(Color.lightGray);
-                    }
-                }
-            });
+        for (JButton button : keyOperatorpadArray) {
+            addHoverEffect(button, new Color(221, 0, 0), new Color(221, 0, 0), new Color(19, 19, 19), Color.lightGray);
         }
-    }//determines the colors of the operator buttons it is dependent on dark mode
+    }
 
     private void colorizeNumberButtons() {
-        for (int i = 0; i < keyNumberpadArray.length; i++) {
-            keyNumberpadArray[i].setBorder(null);
-            int loopTracker = i;
-            keyNumberpadArray[i].addMouseListener(new MouseListener() {
-                @Override
-                public void mouseClicked(MouseEvent e) {
-
-                }
-
-                @Override
-                public void mousePressed(MouseEvent e) {
-
-                }
-
-                @Override
-                public void mouseReleased(MouseEvent e) {
-
-                }
-
-                @Override
-                public void mouseEntered(MouseEvent e) {
-                    if (darkMode) {
-                        keyNumberpadArray[loopTracker].setBackground(new Color(31, 31, 31));
-                    } else {
-                        keyNumberpadArray[loopTracker].setBackground(Color.gray);
-                    }
-                }
-
-                @Override
-                public void mouseExited(MouseEvent e) {
-                    if (darkMode) {
-                        if (keyNumberpadArray[loopTracker].getText().equals(".")){
-                            keyNumberpadArray[loopTracker].setBackground(new Color(19,19,19));
-                        } else {
-                            keyNumberpadArray[loopTracker].setBackground(new Color(0,0,0));
-                        }
-                    } else {
-                        if (keyNumberpadArray[loopTracker].getText().equals(".")) {
-                            keypadDot.setBackground(Color.lightGray);
-                        } else {
-                            keyNumberpadArray[loopTracker].setBackground(Color.white);
-                        }
-                    }
-                }
-            });
+        for (JButton button : keyNumberpadArray) {
+            boolean isDot = button == keypadDot;
+            addHoverEffect(button, new Color(31, 31, 31), Color.gray,
+                    isDot ? new Color(19, 19, 19) : Color.BLACK,
+                    isDot ? Color.lightGray : Color.WHITE);
         }
-    }//determines the colors of the number buttons it is dependent on dark mode
+    }
 
+    private void addHoverEffect(JButton button, Color enteredDark, Color enteredLight, Color exitedDark, Color exitedLight) {
+        button.setBorder(null);
+        button.addMouseListener(new MouseAdapter() {
+            @Override
+            public void mouseEntered(MouseEvent e) {
+                button.setBackground(darkMode ? enteredDark : enteredLight);
+            }
+
+            @Override
+            public void mouseExited(MouseEvent e) {
+                button.setBackground(darkMode ? exitedDark : exitedLight);
+            }
+        });
+    }
     private void initOtherButtonsArray() {
         otherButtonsArray = new JButton[6];
         otherButtonsArray[0] = backspaceButton;
@@ -317,15 +212,7 @@ public class View{
     }//initializes an array containing all numbered button
 
     private void filterTextField() {
-        textField.addKeyListener(new KeyListener() {
-            @Override
-            public void keyTyped(KeyEvent e) {
-            }
-
-            @Override
-            public void keyPressed(KeyEvent e) {
-
-            }
+        textField.addKeyListener(new KeyAdapter() {
 
             @Override
             public void keyReleased(KeyEvent e) {
@@ -389,4 +276,116 @@ public class View{
     public JButton getSquareRootButton() {
         return squareRootButton;
     }//returns squareRootButton object
+
+    // IntelliJ GUI Designer form instrumentation, generated from View.form
+    // (bind-to-class final_assignment.view.View). Keep bindings/texts in sync with the .form:
+    // root panel "calculatorPanel" (8 rows x 4 cols), toolbar "toolBar" with
+    // "darkModeCheckBox" (row 0), display "textField" (row 1, colspan 4),
+    // function row (row 2), C/CE/backspace/divide row (row 3), digit/operator rows 4-7.
+    private void $$$setupUI$$$() {
+        // Consistent dark look-and-feel defaults (no FlatLaf jar in lib/); the
+        // per-button colors further below restore the View.form properties exactly.
+        UIManager.put("Panel.background", new Color(31, 31, 31));
+        UIManager.put("Button.background", new Color(19, 19, 19));
+        UIManager.put("Button.foreground", Color.WHITE);
+        UIManager.put("TextField.background", new Color(31, 31, 31));
+        UIManager.put("TextField.foreground", Color.WHITE);
+        UIManager.put("TextField.caretForeground", Color.WHITE);
+        UIManager.put("CheckBox.background", new Color(31, 31, 31));
+        UIManager.put("CheckBox.foreground", Color.WHITE);
+        UIManager.put("ToolBar.background", new Color(31, 31, 31));
+
+        calculatorPanel = new JPanel(new BorderLayout());
+
+        toolBar = new JToolBar();
+        toolBar.setFloatable(false);
+        darkModeCheckBox = new JCheckBox("Dark Mode");
+        darkModeCheckBox.setSelected(true);
+        toolBar.add(darkModeCheckBox);
+        calculatorPanel.add(toolBar, BorderLayout.NORTH);
+
+        JPanel centerPanel = new JPanel(new BorderLayout());
+        textField = new JTextField();
+        textField.setFont(new Font("Roboto", Font.BOLD, 24));
+        textField.setHorizontalAlignment(JTextField.TRAILING);
+        centerPanel.add(textField, BorderLayout.NORTH);
+
+        JPanel gridPanel = new JPanel(new GridLayout(6, 4, 3, 3));
+        centerPanel.add(gridPanel, BorderLayout.CENTER);
+        calculatorPanel.add(centerPanel, BorderLayout.CENTER);
+
+        factorialButton = createCalculatorButton("n!");
+        squareRootButton = createCalculatorButton("\u221A");
+        squaredButton = createCalculatorButton("x\u00B2");
+        gridPanel.add(factorialButton);
+        gridPanel.add(squareRootButton);
+        gridPanel.add(squaredButton);
+        gridPanel.add(new JLabel());
+
+        caButton = createCalculatorButton("CE");
+        cButton = createCalculatorButton("C");
+        backspaceButton = createCalculatorButton("<");
+        keypadDivide = createCalculatorButton("/");
+        gridPanel.add(caButton);
+        gridPanel.add(cButton);
+        gridPanel.add(backspaceButton);
+        gridPanel.add(keypadDivide);
+
+        keypad7 = createCalculatorButton("7");
+        keypad8 = createCalculatorButton("8");
+        keypad9 = createCalculatorButton("9");
+        keypadMultiply = createCalculatorButton("*");
+        gridPanel.add(keypad7);
+        gridPanel.add(keypad8);
+        gridPanel.add(keypad9);
+        gridPanel.add(keypadMultiply);
+
+        keypad4 = createCalculatorButton("4");
+        keypad5 = createCalculatorButton("5");
+        keypad6 = createCalculatorButton("6");
+        keypadMinus = createCalculatorButton("-");
+        gridPanel.add(keypad4);
+        gridPanel.add(keypad5);
+        gridPanel.add(keypad6);
+        gridPanel.add(keypadMinus);
+
+        keypad1 = createCalculatorButton("1");
+        keypad2 = createCalculatorButton("2");
+        keypad3 = createCalculatorButton("3");
+        keypadPlus = createCalculatorButton("+");
+        gridPanel.add(keypad1);
+        gridPanel.add(keypad2);
+        gridPanel.add(keypad3);
+        gridPanel.add(keypadPlus);
+
+        keypad0 = createCalculatorButton("0");
+        keypadDot = createCalculatorButton(".");
+        keypadEquals = createCalculatorButton("=");
+        gridPanel.add(new JLabel());
+        gridPanel.add(keypad0);
+        gridPanel.add(keypadDot);
+        gridPanel.add(keypadEquals);
+
+        // View.form button properties: digit/dot buttons black (form background
+        // -16777216), operator/function buttons dark blue-gray (form background
+        // -15527149), all with white foreground (form foreground -1). Without
+        // these initial colors the buttons keep the light Metal look and the
+        // hover/dark-mode listeners in initColors() start from the wrong base.
+        for (JButton numberButton : new JButton[]{keypad0, keypad1, keypad2, keypad3, keypad4,
+                keypad5, keypad6, keypad7, keypad8, keypad9, keypadDot}) {
+            numberButton.setBackground(Color.BLACK);
+        }
+        for (JButton operatorButton : new JButton[]{caButton, cButton, backspaceButton,
+                factorialButton, squaredButton, squareRootButton, keypadDivide,
+                keypadMultiply, keypadMinus, keypadPlus, keypadEquals}) {
+            operatorButton.setBackground(new Color(-15527149));
+        }
+    }
+
+    private JButton createCalculatorButton(String text) {
+        JButton button = new JButton(text);
+        button.setFont(new Font("Roboto", Font.BOLD, 24));
+        button.setForeground(Color.WHITE);
+        return button;
+    }
 }

@@ -24,7 +24,7 @@ class ModelTest {
         model.setNumber2(0);
         model.setOperator('/');
         double result = Double.parseDouble(model.calculate());
-        assertEquals(0,result);
+        assertEquals(Double.POSITIVE_INFINITY,result);
     }
 
     @Test
